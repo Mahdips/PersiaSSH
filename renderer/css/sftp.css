@@ -1,0 +1,93 @@
+:root {
+  --bg: #0b111b;
+  --surface: #111b2b;
+  --surfaceAlt: #162338;
+  --border: #1e324d;
+  --text: #e6edf5;
+  --muted: #8fa3bd;
+  --accent: #2dd4bf;
+  --accentFg: #06211f;
+  --gold: #e9b949;
+  --danger: #f87171;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Vazirmatn', 'Noto Sans Arabic', 'DejaVu Sans', system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.pathbar {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace;
+  direction: ltr;
+  text-align: left;
+}
+
+.dropzone {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 14px;
+}
+
+.dropzone.drag-over {
+  outline: 2px dashed var(--accent);
+  background: rgba(45, 212, 191, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+}
+
+tr:hover td {
+  background: var(--surfaceAlt);
+}
+
+.mono {
+  font-family: 'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace;
+  direction: ltr;
+}
+
+.queue {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 10px 14px;
+  max-height: 180px;
+  overflow: auto;
+}

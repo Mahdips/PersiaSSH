@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B2E47" />
+      <stop offset="55%" stop-color="#111D30" />
+      <stop offset="100%" stop-color="#09101D" />
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4" />
+      <stop offset="50%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="chevron" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#99F6E4" />
+      <stop offset="100%" stop-color="#2DD4BF" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE073" />
+      <stop offset="100%" stop-color="#E5AF3A" />
+    </linearGradient>
+    <radialGradient id="glow" cx="35%" cy="28%" r="62%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Outer rounded squircle tile -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)" stroke="url(#ring)" stroke-width="18" />
+  <!-- Ambient Firouzeh top glow -->
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#glow)" />
+  <!-- Crisp inner bezel -->
+  <rect x="44" y="44" width="424" height="424" rx="88" fill="none" stroke="#263D5C" stroke-width="4" />
+
+  <!-- Window control dots (top-left) -->
+  <circle cx="116" cy="116" r="16" fill="#F87171" />
+  <circle cx="166" cy="116" r="16" fill="#E9B949" />
+  <circle cx="216" cy="116" r="16" fill="#2DD4BF" />
+
+  <!-- Iconic bold terminal chevron prompt > -->
+  <path d="M114 196 L244 294 L114 392" fill="none" stroke="url(#chevron)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Bold saffron-gold terminal cursor bar _ -->
+  <rect x="268" y="352" width="146" height="42" rx="21" fill="url(#gold)" />
+</svg>

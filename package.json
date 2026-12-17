@@ -1,0 +1,139 @@
+{
+  "name": "persiassh",
+  "version": "1.0.0",
+  "description": "Persian-first (RTL) and English desktop SSH/SFTP client for Windows and Linux with SOCKS5/HTTP proxy, SSH port forwarding, and encrypted local storage",
+  "desktopName": "persiassh.desktop",
+  "main": "src/main.js",
+  "author": {
+    "name": "Mahdi",
+    "email": "200943684+Mahdips@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Mahdips/PersiaSSH",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mahdips/PersiaSSH.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "node scripts/sync-vendor.js",
+    "check:syntax": "node scripts/check-syntax.js",
+    "verify:docs": "node scripts/verify-docs.js",
+    "test": "node test/run_tests.js",
+    "checksums": "node scripts/generate-checksums.js dist",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win nsis portable --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage deb --x64 --publish never",
+    "dist:portable": "electron-builder --win portable --x64 --publish never"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-search": "^0.15.0",
+    "@xterm/xterm": "^5.5.0",
+    "socks": "^2.8.1",
+    "ssh2": "^1.16.0"
+  },
+  "devDependencies": {
+    "electron": "^44.13.0",
+    "electron-builder": "^26.18.1",
+    "js-yaml": "^4.1.0"
+  },
+  "allowScripts": {
+    "electron": true,
+    "electron-builder": true,
+    "ssh2": true,
+    "cpu-features": false
+  },
+  "build": {
+    "appId": "com.mahdi.persiassh",
+    "productName": "PersiaSSH",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "extraResources": [
+      {
+        "from": "build/icons",
+        "to": "icons"
+      }
+    ],
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64"]
+        }
+      ],
+      "category": "Network;RemoteAccess;TerminalEmulator",
+      "icon": "build/icons",
+      "syncDesktopName": true,
+      "artifactName": "PersiaSSH-${version}-${arch}.${ext}",
+      "desktop": {
+        "entry": {
+          "Name": "PersiaSSH",
+          "Comment": "Persian-first (RTL) & English SSH/SFTP desktop client",
+          "Categories": "Network;RemoteAccess;TerminalEmulator;",
+          "Keywords": "ssh;sftp;terminal;persian;farsi;proxy;socks5;",
+          "StartupWMClass": "PersiaSSH",
+          "StartupNotify": "true"
+        }
+      }
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1"
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icons/icon.ico",
+      "artifactName": "PersiaSSH-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "PersiaSSH-Portable-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "shortcutName": "PersiaSSH"
+    },
+    "asarUnpack": [
+      "node_modules/ssh2/**/*",
+      "node_modules/socks/**/*"
+    ],
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "scripts/**/*",
+      "node_modules/**/*",
+      "package.json",
+      "!node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!node_modules/*.d.ts",
+      "!node_modules/.bin",
+      "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}",
+      "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}"
+    ]
+  }
+}

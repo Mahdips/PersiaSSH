@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none';" />
+  <title>PersiaSSH</title>
+  <link rel="stylesheet" href="vendor/xterm/xterm.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-bar">
+        <img src="assets/logo.svg" alt="PersiaSSH" class="brand-logo-img" />
+        <div>
+          <div class="brand-title">PersiaSSH</div>
+          <div class="brand-sub">SSH • SFTP • Proxy</div>
+        </div>
+      </div>
+
+      <div class="sidebar-tools">
+        <input id="search-servers" class="search-input" type="text" data-i18n-placeholder="searchPlaceholder" />
+        <button id="btn-new-server" class="btn-primary" type="button" data-i18n="newServer"></button>
+        <div class="tool-row">
+          <button id="btn-palette" type="button" data-i18n="palette"></button>
+          <button id="btn-snippets" type="button" data-i18n="snippets"></button>
+          <button id="btn-backup" type="button" data-i18n="backup"></button>
+        </div>
+      </div>
+
+      <div id="server-list" class="server-list"></div>
+
+      <div class="sidebar-footer">
+        <button id="btn-settings" type="button" data-i18n="settings"></button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <div id="tabbar" class="tabbar"></div>
+
+      <div id="welcome-view" class="welcome-view">
+        <img src="assets/logo.svg" alt="PersiaSSH" class="welcome-logo-img" />
+        <h1 data-i18n="welcomeTitle"></h1>
+        <p data-i18n="welcomeDesc"></p>
+        <div class="welcome-cards">
+          <div class="welcome-card" data-i18n="welcomeServers"></div>
+          <div class="welcome-card" data-i18n="welcomeSftp"></div>
+          <div class="welcome-card" data-i18n="welcomeTunnels"></div>
+        </div>
+      </div>
+
+      <div id="terminal-stack" class="terminal-stack"></div>
+
+      <div class="statusbar">
+        <span id="status-left" data-i18n="statusReady"></span>
+        <span id="status-right">v1.0.0</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- Server Editor Modal -->
+  <div id="modal-server" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="newServer"></h2>
+        <button type="button" class="btn-sm modal-close" data-close="modal-server" data-i18n="close"></button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab active" data-tab="general" data-i18n="tabGeneral"></button>
+        <button type="button" class="modal-tab" data-tab="proxy" data-i18n="tabProxy"></button>
+        <button type="button" class="modal-tab" data-tab="tunnels" data-i18n="tabTunnels"></button>
+      </div>
+
+      <form id="server-form">
+        <div class="tab-panel" data-panel="general">
+          <div class="form-grid">
+            <div class="form-field">
+              <label data-i18n="serverName"></label>
+              <input id="f-name" type="text" />
+            </div>
+            <div class="form-field">
+              <label data-i18n="group"></label>
+              <input id="f-group" type="text" />
+            </div>
+            <div class="form-field">
+              <label data-i18n="host"></label>
+              <input id="f-host" type="text" required />
+            </div>
+            <div class="form-field">
+              <label data-i18n="port"></label>
+              <input id="f-port" type="number" value="22" min="1" max="65535" required />
+            </div>
+            <div class="form-field">
+              <label data-i18n="username"></label>
+              <input id="f-username" type="text" required />
+            </div>
+            <div class="form-field">
+              <label data-i18n="authType"></label>
+              <select id="f-auth-type">
+                <option value="password" data-i18n="authPassword"></option>
+                <option value="key" data-i18n="authKey"></option>
+              </select>
+            </div>
+            <div class="form-field" id="row-password">
+              <label data-i18n="password"></label>
+              <input id="f-password" type="password" />
+            </div>
+            <div class="form-field" id="row-key" style="display:none;">
+              <label data-i18n="authKey"></label>
+              <div style="display:flex;gap:6px;">
+                <button id="btn-pick-key" type="button" data-i18n="pickKey"></button>
+                <button id="btn-discover-key" type="button" data-i18n="discoverKeys"></button>
+              </div>
+              <div id="f-key-status" class="muted" style="font-size:11px;margin-top:4px;"></div>
+            </div>
+            <div class="form-field" id="row-passphrase" style="display:none;">
+              <label data-i18n="passphrase"></label>
+              <input id="f-passphrase" type="password" />
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="proxy" style="display:none;">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label data-i18n="proxyType"></label>
+              <select id="f-proxy-type">
+                <option value="none" data-i18n="proxyNone"></option>
+                <option value="socks5">SOCKS5</option>
+                <option value="socks4">SOCKS4</option>
+                <option value="http">HTTP CONNECT</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label data-i18n="proxyHost"></label>
+              <input id="f-proxy-host" type="text" value="127.0.0.1" />
+            </div>
+            <div class="form-field">
+              <label data-i18n="proxyPort"></label>
+              <input id="f-proxy-port" type="number" value="10808" />
+            </div>
+            <div class="form-field">
+              <label data-i18n="proxyUser"></label>
+              <input id="f-proxy-user" type="text" />
+            </div>
+            <div class="form-field">
+              <label data-i18n="proxyPass"></label>
+              <input id="f-proxy-pass" type="password" />
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="tunnels" style="display:none;">
+          <div id="tunnels-list"></div>
+          <button id="btn-add-tunnel" type="button" class="btn-sm" data-i18n="addTunnel"></button>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="modal-close" data-close="modal-server" data-i18n="cancel"></button>
+          <button type="submit" class="btn-primary" data-i18n="save"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="modal-settings" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="settings"></h2>
+        <button type="button" class="btn-sm modal-close" data-close="modal-settings" data-i18n="close"></button>
+      </div>
+      <div class="form-field">
+        <label data-i18n="language"></label>
+        <select id="s-lang">
+          <option value="fa">فارسی (RTL)</option>
+          <option value="en">English (LTR)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label data-i18n="theme"></label>
+        <select id="s-theme"></select>
+      </div>
+      <div class="form-field">
+        <label data-i18n="fontSize"></label>
+        <input id="s-fontsize" type="number" min="11" max="24" value="14" />
+      </div>
+      <div class="form-field" style="margin-top:14px;">
+        <label data-i18n="hostKeysTitle"></label>
+        <div id="hostkeys-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary modal-close" data-close="modal-settings" data-i18n="close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div id="modal-backup" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="backupTitle"></h2>
+        <button type="button" class="btn-sm modal-close" data-close="modal-backup" data-i18n="close"></button>
+      </div>
+      <div class="form-field">
+        <label data-i18n="backupPassLabel"></label>
+        <input id="b-password" type="password" />
+      </div>
+      <div class="modal-footer">
+        <button id="btn-export-backup" type="button" class="btn-primary" data-i18n="backupExport"></button>
+        <button id="btn-import-backup" type="button" data-i18n="backupImport"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Snippets Modal -->
+  <div id="modal-snippets" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="snippetsTitle"></h2>
+        <button type="button" class="btn-sm modal-close" data-close="modal-snippets" data-i18n="close"></button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <input id="sn-title" type="text" data-i18n-placeholder="snippetTitlePlaceholder" />
+        </div>
+        <div class="form-field">
+          <input id="sn-cmd" type="text" data-i18n-placeholder="snippetCmdPlaceholder" />
+        </div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button id="btn-add-snippet" type="button" class="btn-primary btn-sm" data-i18n="addSnippet"></button>
+      </div>
+      <div id="snippets-list"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div id="modal-palette" class="modal-backdrop">
+    <div class="modal-card">
+      <input id="palette-input" class="search-input" type="text" data-i18n-placeholder="palettePlaceholder" />
+      <div id="palette-list" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- TOFU Host Key Verification Modal -->
+  <div id="modal-hostkey" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="hk-title" class="modal-title"></h2>
+      </div>
+      <p id="hk-desc"></p>
+      <div id="hk-fp" class="fp-box"></div>
+      <div class="modal-footer">
+        <button id="hk-reject" type="button" class="btn-danger" data-i18n="rejectKey"></button>
+        <button id="hk-once" type="button" data-i18n="allowOnce"></button>
+        <button id="hk-trust" type="button" class="btn-primary" data-i18n="trustSave"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Master Password Setup / Unlock Modal -->
+  <div id="modal-master" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="mp-title" class="modal-title"></h2>
+      </div>
+      <p id="mp-desc"></p>
+      <div class="form-field">
+        <label data-i18n="masterPassLabel"></label>
+        <input id="mp-input" type="password" />
+      </div>
+      <div class="modal-footer">
+        <button id="mp-submit" type="button" class="btn-primary"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/xterm/xterm.js"></script>
+  <script src="vendor/addon-fit/addon-fit.js"></script>
+  <script src="vendor/addon-search/addon-search.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

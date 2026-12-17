@@ -1,0 +1,64 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in PersiaSSH
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open PersiaSSH
+        2. Add a server with ...
+        3. Click Connect
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows (x64)
+        - Linux — .deb (Ubuntu/Debian)
+        - Linux — AppImage
+        - Running from source
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: PersiaSSH Version
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: proxy
+    attributes:
+      label: Connection Type
+      options:
+        - Direct (no proxy)
+        - SOCKS5 proxy
+        - SOCKS4 proxy
+        - HTTP CONNECT proxy
+        - Not applicable / UI issue
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or logs
+      description: Remove real IPs, usernames, and passwords before posting.
+      render: text

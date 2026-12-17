@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none';" />
+  <title>SFTP — PersiaSSH</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sftp.css" />
+</head>
+<body>
+  <header class="topbar">
+    <img src="assets/logo.svg" alt="PersiaSSH" width="24" height="24" />
+    <button id="btn-up" type="button" data-i18n="sftpUp"></button>
+    <button id="btn-refresh" type="button" data-i18n="sftpRefresh"></button>
+    <input id="path-input" class="pathbar" type="text" value="/" />
+    <button id="btn-go" type="button">Go</button>
+    <button id="btn-upload" type="button" data-i18n="sftpUpload"></button>
+    <button id="btn-mkdir" type="button" data-i18n="sftpMkdir"></button>
+    <button id="btn-sync-edits" type="button" data-i18n="sftpSyncEdits"></button>
+  </header>
+
+  <main id="dropzone" class="dropzone">
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="sftpName"></th>
+          <th data-i18n="sftpSize"></th>
+          <th data-i18n="sftpPerm"></th>
+          <th data-i18n="sftpActions"></th>
+        </tr>
+      </thead>
+      <tbody id="file-tbody"></tbody>
+    </table>
+  </main>
+
+  <section class="queue">
+    <div class="queue-head">
+      <strong data-i18n="sftpQueue"></strong>
+      <span id="status-msg" class="muted"></span>
+    </div>
+    <div id="queue-list"></div>
+  </section>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/sftp.js"></script>
+</body>
+</html>
