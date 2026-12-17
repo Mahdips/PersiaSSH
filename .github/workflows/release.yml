@@ -88,7 +88,7 @@ jobs:
           merge-multiple: true
       - name: Combine checksums
         run: |
-          cat release-assets/SHA256SUMS-Linux.txt release-assets/SHA256SUMS-Windows.txt > release-assets/SHA256SUMS.txt
+          cat release-assets/SHA256SUMS-Linux.txt release-assets/SHA256SUMS-Windows.txt | tr -d '\r' > release-assets/SHA256SUMS.txt
           rm -f release-assets/SHA256SUMS-Linux.txt release-assets/SHA256SUMS-Windows.txt
           cat release-assets/SHA256SUMS.txt
       - name: Publish release
@@ -101,8 +101,8 @@ jobs:
 
           | Platform | File | Notes |
           | --- | --- | --- |
-          | **Windows (Installer)** | `PersiaSSH-1.0.0-Setup.exe` | Standard x64 installer (Start Menu & desktop shortcut) |
-          | **Windows (Portable)** | `PersiaSSH-1.0.0-Portable.exe` | Single executable, no installation required |
+          | **Windows (Installer)** | `PersiaSSH-Setup-1.0.0-x64.exe` | Standard x64 installer (Start Menu & desktop shortcut) |
+          | **Windows (Portable)** | `PersiaSSH-Portable-1.0.0-x64.exe` | Single executable, no installation required |
           | **Linux (AppImage)** | `PersiaSSH-1.0.0-x86_64.AppImage` | Portable x64 binary (`chmod +x` and run) |
           | **Linux (Debian / Ubuntu)** | `PersiaSSH-1.0.0-amd64.deb` | Install via `sudo apt install ./PersiaSSH-1.0.0-amd64.deb` |
 
@@ -125,7 +125,7 @@ jobs:
           On Windows (PowerShell):
 
           ```powershell
-          Get-FileHash .\PersiaSSH-1.0.0-Setup.exe -Algorithm SHA256
+          Get-FileHash .\PersiaSSH-Setup-1.0.0-x64.exe -Algorithm SHA256
           ```
           EOF
           gh release create "$TAG" release-assets/* \
