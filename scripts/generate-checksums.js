@@ -5,7 +5,8 @@ const path = require('path');
 const crypto = require('crypto');
 
 const targetDir = path.resolve(process.argv[2] || path.join(__dirname, '..', 'dist'));
-const outFile = path.join(targetDir, 'SHA256SUMS.txt');
+const outName = process.argv[3] || 'SHA256SUMS.txt';
+const outFile = path.join(targetDir, outName);
 
 function sha256File(filePath) {
   return new Promise((resolve, reject) => {

@@ -39,7 +39,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run dist:linux
-      - run: npm run checksums
+      - run: node scripts/generate-checksums.js dist SHA256SUMS-Linux.txt
       - uses: actions/upload-artifact@v4
         with:
           name: linux-x64
@@ -96,7 +96,38 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${GITHUB_REF_NAME}"
+          cat <<'EOF' > release-notes.md
+          ## Downloads
+
+          | Platform | File | Notes |
+          | --- | --- | --- |
+          | **Windows (Installer)** | `PersiaSSH-1.0.0-Setup.exe` | Standard x64 installer (Start Menu & desktop shortcut) |
+          | **Windows (Portable)** | `PersiaSSH-1.0.0-Portable.exe` | Single executable, no installation required |
+          | **Linux (AppImage)** | `PersiaSSH-1.0.0-x86_64.AppImage` | Portable x64 binary (`chmod +x` and run) |
+          | **Linux (Debian / Ubuntu)** | `PersiaSSH-1.0.0-amd64.deb` | Install via `sudo apt install ./PersiaSSH-1.0.0-amd64.deb` |
+
+          ## Highlights
+
+          - **Persian-first (RTL) & English UI** with instant language switching and 8 coordinated UI + terminal themes.
+          - **Multi-tab SSH terminal** powered by `xterm.js` with search, command snippets, and command palette.
+          - **Per-server proxy & SSH port forwarding** (`SOCKS4`, `SOCKS5`, `HTTP CONNECT`, plus Local `-L`, Remote `-R`, and Dynamic `-D` tunnels).
+          - **Dedicated SFTP file browser** with queued transfers, recursive folder upload, drag-and-drop, and safe remote file editing.
+          - **Encrypted local vault** (`AES-256-GCM` with OS keychain or Master Password fallback) and TOFU SSH host-key verification (`known_hosts.json`).
+
+          ## Verify Downloads
+
+          > **Note:** Pre-built binaries are currently unsigned. Verify downloads against `SHA256SUMS.txt` before running.
+
+          ```bash
+          sha256sum -c SHA256SUMS.txt --ignore-missing
+          ```
+
+          On Windows (PowerShell):
+
+          ```powershell
+          Get-FileHash .\PersiaSSH-1.0.0-Setup.exe -Algorithm SHA256
+          ```
+          EOF
           gh release create "$TAG" release-assets/* \
-            --title "PersiaSSH $TAG" \
-            --generate-notes \
-            --notes "> **Note:** Pre-built binaries are currently unsigned. Verify downloads against \`SHA256SUMS.txt\` before running."
+            --title "PersiaSSH $TAG — Initial Release" \
+            --notes-file release-notes.md
