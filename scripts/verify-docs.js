@@ -95,7 +95,7 @@ function main() {
     assert(h1 === 1, `expected exactly 1 H1 in ${mf}, found ${h1}`);
   }
 
-  const fa = fs.readFileSync(path.join(ROOT, 'README.fa.md'), 'utf8');
+  const fa = fs.readFileSync(path.join(ROOT, 'README.fa.md'), 'utf8').replace(/\r\n/g, '\n');
   assert(fa.startsWith('<div dir="rtl">\n\n'), 'README.fa.md must start with <div dir="rtl"> + blank line');
   assert(fa.trim().endsWith('</div>'), 'README.fa.md must end with </div>');
 
